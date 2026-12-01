@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHOENIX APK WORKBENCH</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">PX</span>
+        <div>
+          <div class="brand-title">PHOENIX APK WORKBENCH</div>
+          <div class="brand-sub">Offline Android Reverse-Engineering &amp; Authorized Modification Suite</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <label class="mode-toggle" title="Switch between Beginner and Advanced modes">
+          <input type="checkbox" id="modeToggle" />
+          <span id="modeLabel">Beginner Mode</span>
+        </label>
+        <button class="btn btn-secondary" id="btnBrowse">Open APK</button>
+        <input type="file" id="fileInput" accept=".apk" hidden />
+        <button class="btn btn-primary" id="btnRebuild" disabled>Rebuild &amp; Sign</button>
+        <button class="btn btn-danger" id="btnCancelTask" hidden>Cancel Task</button>
+      </div>
+    </header>
+
+    <!-- Progress / Status Strip -->
+    <div class="status-strip" id="statusStrip">
+      <div class="status-left">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Ready — Drop an APK or select a recent project.</span>
+      </div>
+      <div class="progress-wrap" id="progressWrap" hidden>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <span id="progressPct">0%</span>
+      </div>
+    </div>
+
+    <!-- Main Workbench Grid -->
+    <div class="workbench">
+      <!-- Left Sidebar Navigation + Searchable File Tree -->
+      <aside class="sidebar">
+        <nav class="nav-tabs" id="navTabs">
+          <button class="nav-btn active" data-tab="overview">Overview</button>
+          <button class="nav-btn" data-tab="manifest">Manifest</button>
+          <button class="nav-btn" data-tab="dex">DEX &amp; Code</button>
+          <button class="nav-btn" data-tab="resources">Resources</button>
+          <button class="nav-btn" data-tab="native">Native ELF</button>
+          <button class="nav-btn" data-tab="findings">Discovery</button>
+          <button class="nav-btn" data-tab="workspace">Mod Workspace</button>
+          <button class="nav-btn" data-tab="performance">Performance</button>
+          <button class="nav-btn" data-tab="history">History &amp; Settings</button>
+        </nav>
+
+        <div class="tree-box adv-only">
+          <div class="tree-header">
+            <span>APK Archive Tree</span>
+            <input type="search" id="treeSearch" placeholder="Filter entries..." />
+          </div>
+          <div class="tree-list" id="treeList">
+            <div class="empty-muted">No APK loaded</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Panel -->
+      <main class="main-panel">
+        <!-- Dropzone (shown when no APK or on Overview) -->
+        <section id="dropZone" class="dropzone">
+          <div class="dropzone-inner">
+            <div class="drop-icon">&#9881;</div>
+            <h2>Drop APK File Here</h2>
+            <p>100% offline local analysis. Original APKs are never modified — Phoenix always works on an isolated copy.</p>
+            <div class="drop-actions">
+              <button class="btn btn-primary" id="btnDropBrowse">Browse Local APK</button>
+              <label class="checkbox-inline">
+                <input type="checkbox" id="chkHeaderOnlyDex" />
+                <span>Fast Header-Only DEX Mode (Large APKs)</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dynamic Tab Content -->
+        <section id="tabContent" class="tab-content" hidden></section>
+      </main>
+    </div>
+
+    <!-- Bottom Log Drawer -->
+    <footer class="log-drawer">
+      <div class="log-header">
+        <span>Workbench Logs &amp; Diagnostics</span>
+        <button class="btn-link" id="btnClearLogs">Clear</button>
+      </div>
+      <pre class="log-body" id="logBody"></pre>
+    </footer>
+  </div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
